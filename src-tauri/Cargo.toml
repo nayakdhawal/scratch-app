@@ -11,11 +11,20 @@ rust-version = "1.60"
 
 [build-dependencies]
 tauri-build = { version = "1.5", features = [] }
+cc = "1"
 
 [dependencies]
-tauri = { version = "1.5", features = [ "window-all", "shell-open"] }
+tauri = { version = "1.5", features = [ "dialog-open", "dialog-save", "path-all", "fs-create-dir", "fs-read-file", "fs-write-file", "fs-exists", "window-all", "shell-open", "updater"] }
+tauri-plugin-window-state = { git = "https://github.com/tauri-apps/plugins-workspace", branch = "v1" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
 [features]
 custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+opt-level = "z"      # optimise for size over speed
+lto = true           # link-time optimisation strips dead code across crates
+codegen-units = 1    # single codegen unit enables better inlining and DCE
+panic = "abort"      # removes panic unwinding machinery
+strip = true         # strip debug symbols from the binary

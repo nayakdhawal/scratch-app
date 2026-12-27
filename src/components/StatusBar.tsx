@@ -1,3 +1,6 @@
+const WARN_LINES = 500;
+const WARN_BYTES = 50_000;
+
 interface Props {
   charCount: number;
   lineCount: number;
@@ -9,6 +12,13 @@ interface Props {
 export default function StatusBar({ charCount, lineCount, lastSaved, padIndex, padCount }: Props) {
   const saved = lastSaved
     ? lastSaved.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    : null;
+
+  const isLarge = lineCount >= WARN_LINES || charCount >= WARN_BYTES;
+  const sizeWarning = isLarge
+    ? lineCount >= WARN_LINES
+      ? `${lineCount} lines — consider splitting into a new pad`
+      : `${(charCount / 1024).toFixed(0)} KB — consider splitting into a new pad`
     : null;
 
   return (
@@ -25,14 +35,16 @@ export default function StatusBar({ charCount, lineCount, lastSaved, padIndex, p
       userSelect: 'none',
       flexShrink: 0,
     }}>
-      <span>{lineCount} ln</span>
+      <span style={{ color: isLarge ? 'var(--error)' : undefined }}>{lineCount} ln</span>
       <span>{charCount} ch</span>
-      {padCount > 1 && <span style={{ color: 'var(--text3)' }}>{padIndex + 1}/{padCount}</span>}
+      {padCount > 1 && <span>{padIndex + 1}/{padCount}</span>}
+      {sizeWarning && (
+        <span style={{ color: 'var(--error)', opacity: 0.8 }} title={sizeWarning}>
+          ⚠ large pad
+        </span>
+      )}
       <div style={{ flex: 1 }} />
       {saved && <span style={{ opacity: 0.6 }}>saved {saved}</span>}
-      <span style={{ color: 'var(--text3)' }}>
-        ⌘T new · ⌘[ ⌘] switch
-      </span>
     </div>
   );
 }

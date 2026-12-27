@@ -18,6 +18,22 @@
       },
       "window": {
         "all": true
+      },
+      "fs": {
+        "all": false,
+        "readFile": true,
+        "writeFile": true,
+        "createDir": true,
+        "exists": true,
+        "scope": ["$HOME/**", "$DOCUMENT/**", "$APPDATA/**"]
+      },
+      "path": {
+        "all": true
+      },
+      "dialog": {
+        "all": false,
+        "open": true,
+        "save": true
       }
     },
     "bundle": {
@@ -31,6 +47,14 @@
         "icons/icon.icns",
         "icons/icon.ico"
       ]
+    },
+    "updater": {
+      "active": true,
+      "endpoints": [
+        "https://github.com/nayakdhawal/scratch-app/releases/latest/download/latest.json"
+      ],
+      "dialog": false,
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDE3QkMzOTg1MDVDQ0NFQzgKUldUSXpzd0ZoVG04RjNkcllmNVFncVdPWnpuNUkzVkhEdnhMaGp3TjcvL0xpNGR6ZUhZUHpUanoK"
     },
     "security": {
       "csp": null

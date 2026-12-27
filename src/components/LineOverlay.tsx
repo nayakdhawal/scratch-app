@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
-import { parseContent } from '../mathParser';
+import { useState, useEffect } from 'react';
+import { parseContent, ParseResult } from '../mathParser';
 
 interface Props {
   content: string;
@@ -12,7 +12,14 @@ interface Props {
 
 // Renders the result annotations that float to the right of each line
 export default function LineOverlay({ content, lineHeight, paddingTop, fontSize, onTimerStart, onToggleLine }: Props) {
-  const { lines } = useMemo(() => parseContent(content), [content]);
+  const [parsed, setParsed] = useState<ParseResult>(() => parseContent(content));
+
+  useEffect(() => {
+    const id = setTimeout(() => setParsed(parseContent(content)), 150);
+    return () => clearTimeout(id);
+  }, [content]);
+
+  const { lines } = parsed;
 
   return (
     <div style={{
