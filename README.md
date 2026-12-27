@@ -6,7 +6,13 @@ A fast, focused multi-pad scratchpad with inline math and Pomodoro timers.
 
 **[Download Scratch for macOS (Apple Silicon)](https://github.com/nayakdhawal/scratch-app/releases/download/v0.1.0/Scratch_0.1.0_aarch64.dmg)** — `.dmg`, v0.1.0
 
-Open the `.dmg` and drag Scratch to Applications. The app isn't notarized yet, so on first launch right-click it and choose **Open**.
+Open the `.dmg` and drag Scratch to Applications.
+
+The app isn't notarized by Apple yet, so macOS may block the first launch. Either open **System Settings → Privacy & Security** and click **Open Anyway**, or run this once in Terminal:
+
+```bash
+xattr -cr /Applications/Scratch.app
+```
 
 All versions are on the [Releases page](https://github.com/nayakdhawal/scratch-app/releases).
 
