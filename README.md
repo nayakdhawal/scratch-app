@@ -1,4 +1,4 @@
-# Scratch — Antinote-inspired Tauri + React
+# Scratch 
 
 A fast, focused multi-pad scratchpad with inline math and Pomodoro timers.
 
